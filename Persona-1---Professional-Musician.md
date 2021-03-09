@@ -19,7 +19,8 @@ John loves to create music
 #### User Stories
 
 1. As a musician, I want to be able to record the music I'm creating and be able to upload them to the app so I can store and share them to my friends.
-
+2. As a music creator, I want to collect different genres of music.
+3. As a musician, I want to see what is the trend of music recently.
 
 ### Jamming with other musicians
 John wants to play with other musician who play other instruments in jamming session.
