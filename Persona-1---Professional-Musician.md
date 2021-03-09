@@ -3,6 +3,15 @@ John, a guitar player
 
 ## Scenarios
 
+### Music collaborate during the quarantine
+
+John was a musician before the Covid-19. However, since the pandemic, all the concerts and performances have been canceled. At this period, everyone is in quarantine. Therefore, John couldn’t collaborate with other musicians anymore.  Therefore, they started to find a way to play together on-line like ZOOM. However, due to the internet connection, it’s hard to play at the same track. John uses the JamSession and uploads his track. Through the JamSession, people are able to create music in the same pattern. John can bring his talent by JamSession without a distance limit.
+
+#### User Stories
+1. As a musician, I want to play the music even I'm alone.
+2. As a guitar player who used to play in a group I want to play the guitar with different tracks at the same beat.
+3. As a musician, I want more inspiration while creating the music. 
+
 ### Creating Music
 
 John loves to create music
