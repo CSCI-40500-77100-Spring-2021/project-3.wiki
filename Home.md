@@ -24,5 +24,5 @@ John wants to play with other musician who play other instruments in jamming ses
 
 John wants to discover other artists and connect with them.
 
-#### 
+#### User Stories
 1. As a musician who admires other musician, I want to be able to explore other musicians in the community and be able to connect with them.
