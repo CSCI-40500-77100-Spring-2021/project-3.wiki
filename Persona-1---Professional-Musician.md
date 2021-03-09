@@ -1,5 +1,5 @@
 # John, a professional musician
-John, a guitar player
+John, age 35, is a guitar player in New York. He is used to playing the guitar in a band at the different bars. He has a lot of friends who played the music together since the high school. Jack’s experience as a professional musician means that he is well known and always in full schedule. He is particularly interested in using the JamSession for music creating, where different kinds of people can share and play the music without the boundary.
 
 ## Scenarios
 
