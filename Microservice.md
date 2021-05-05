@@ -2,8 +2,8 @@
 ![](https://cdn.discordapp.com/attachments/805947878802587660/839580799498321920/unknown.png)
 
 
-2. Audio_track Object:
-{
+# 2. Audio_track Object: 
+`{
   "audio_id1" : {
     "comments" : "whatever comments",
     "file-location" : "url",
@@ -12,32 +12,32 @@
 	"title" : "some title",
     "username" : "some-username" 	
   }
-}
-Audio Track API
-  +add_new_audio(json_audio_object) returns bool
-  +get_comments(audio_id) returns json
-  curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc1/comments.json?print=pretty'
+}`
+## Audio Track API
+  * add_new_audio(json_audio_object) returns bool
+  * get_comments(audio_id) returns json \
+`curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc1/comments.json?print=pretty'` 
+  * add_new_comments(audio_id, user_id, comment_id) returns json \
+`curl -X PATCH -d'{"user50": "I love this track, Good job"}' 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc2/comments_id1.json'` 
+  
  
-  +add_new_comments(audio_id, user_id, comment_id) returns json
-  curl -X PATCH -d'{"user50": "I love this track, Good job"}' 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc2/comments_id1.json'
+  * get_rating(audio_id)returns json
+  `curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc1/rating.json?print=pretty'` 
  
-  +get_rating(audio_id)returns json
-  curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc1/rating.json?print=pretty'
+  * get_likes(audio_id)returns json \
+  `curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc1/likes.json?print=pretty'` 
  
-  +get_likes(audio_id)returns json
-  curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc1/likes.json?print=pretty'
+  * get_username(audio_id)returns json \
+  `curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc1/username.json?print=pretty'` 
  
-  +get_username(audio_id)returns json
-  curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc1/username.json?print=pretty'
+  * get_file_location(audio_id)returns json \
+`curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc1/file-location.json?print=pretty'`
  
-  +get_file_location(audio_id)returns json
-curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc1/file-location.json?print=pretty'
+  * remove_audio(audio_id) return null \
+`curl -X PUT -d'{}' 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc1.json'`
  
-  +remove_audio(audio_id) return null
-curl -X PUT -d'{}' 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc1.json'
- 
-  +get_all_audio(void) returns a json object
-  curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files.json?print=pretty'
+  * get_all_audio(void) returns a json object \
+  `curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files.json?print=pretty'`
 
 3. We are using a very light weight microservice (FaaS) provided by Google Could services namely, real-time database, Firestore storage, and Authentication. All we do in our App is write code that will connect to these services.
 
