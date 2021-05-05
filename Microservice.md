@@ -14,7 +14,8 @@
   }
 }`
 ## Audio Track API
-  * add_new_audio(json_audio_object) returns bool
+  * add_new_audio(json_audio_object) returns bool \
+`curl -X PATCH -d'{ "audio_id555" : { "comments" : "whatever comments", "file-location" : "url", "likes" : "some-number", "rating" : "some-number", "title" : "some title", "username" : "some-username" } }' 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files.json'`
   * get_comments(audio_id) returns json \
 `curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc1/comments.json?print=pretty'` 
   * add_new_comments(audio_id, user_id, comment_id) returns json \
