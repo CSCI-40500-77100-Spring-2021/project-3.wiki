@@ -1,11 +1,45 @@
-1. We are using a microservice to perform user authentication. This is hosted on Google's Firebase. When logging into our application it will use a database on Firebase to confirm the authentication of the user.
-2. A REST API is used to access the database containing the user authentication. 
-- Can be accessed by using: curl https://jamsession-2fc87.firebaseio.com/users/jack/name.json
-3. A description of how the microservice implements the characteristics of microservices.
-- Self-contained: Microservices do not have external dependencies. They manage their own data and implement their own user interface.
-- Lightweight: Microservices communicate using lightweight protocols, so that service communication overheads are low.
-- Implementation-Independent: Microservices may be implemented using different programming languages and may sue different technologies, (e.g. different types of database) in their implementation.
-- Independently deployable: Each microservice runs in its own process and is independently deployable, using automated systems.
-- Business-oriented: Microservices should implement business capabilities and needs, rather than simply provide a technical service.
-4. A description of whether any data consistency mechanisms were needed and how they were implemented.
-5. How the service is called from your application, e.g., synchronously, asynchronously.
+1. 
+![](https://cdn.discordapp.com/attachments/805947878802587660/839580799498321920/unknown.png)
+
+2. Audio_track Object:
+{
+  "audio_id1" : {
+    "comments" : "whatever comments",
+    "file-location" : "url",
+	"likes" : "some-number",
+	"rating" : "some-number",    	
+	"title" : "some title",
+    "username" : "some-username" 	
+  }
+}
+Audio Track API
+  +add_new_audio(json_audio_object) returns bool
+  +get_comments(audio_id) returns json
+  curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc1/comments.json?print=pretty'
+ 
+  +add_new_comments(audio_id, user_id, comment_id) returns json
+  curl -X PATCH -d'{"user50": "I love this track, Good job"}' 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc2/comments_id1.json'
+ 
+  +get_rating(audio_id)returns json
+  curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc1/rating.json?print=pretty'
+ 
+  +get_likes(audio_id)returns json
+  curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc1/likes.json?print=pretty'
+ 
+  +get_username(audio_id)returns json
+  curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc1/username.json?print=pretty'
+ 
+  +get_file_location(audio_id)returns json
+curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc1/file-location.json?print=pretty'
+ 
+  +remove_audio(audio_id) return null
+curl -X PUT -d'{}' 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files/abc1.json'
+ 
+  +get_all_audio(void) returns a json object
+  curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files.json?print=pretty'
+
+3. We are using a very light weight microservice (FaaS) provided by Google Could services namely, real-time database, Firestore storage, and Authentication. All we do in our App is write code that will connect to these services.
+
+4. To maintain and ensure data consistency, we use a unique id that is generated at run of the creation of a new audio track. The same procedure is done for the comments objects so that new audio track objects won't overwrite any existing audio that may have the same name.
+
+5. Our service is called asynchronously.
