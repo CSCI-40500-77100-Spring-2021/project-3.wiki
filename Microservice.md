@@ -42,4 +42,4 @@ curl -X PUT -d'{}' 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-aud
 
 4. To maintain and ensure data consistency, we use a unique id that is generated at run of the creation of a new audio track. The same procedure is done for the comments objects so that new audio track objects won't overwrite any existing audio that may have the same name.
 
-5. Our service is called asynchronously.
+5. Our service is called asynchronously via HTTP requests GET and PUT.
