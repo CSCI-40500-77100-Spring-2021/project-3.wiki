@@ -45,7 +45,7 @@ Note: All the CRUD that we have in our api is mapped to the function provided by
   * get_all_audio(void) returns a json object \
   `curl 'https://jamsession-2fc87-default-rtdb.firebaseio.com/all-audio-files.json?print=pretty'`
 
-3. We are using a very light weight microservice (FaaS) provided by Google Could services namely, real-time database, Firestore storage, and Authentication. All we do in our App is write code that will connect to these services.  This is very cost effective as it does not require big cost to put up infrastracture such as a SERVER. As a start-up we don't have to pay upfront to start using their functions to connect to their cloud services.
+3. We are using a very light weight microservice (FaaS) provided by Google Could services namely, real-time database, Firestore storage, and Authentication. This is independent from our app. All we do is write code using the functions provided by Google that will connect to these services.  This is very cost effective as it does not require big cost to put up infrastructure such as a SERVER. As a start-up we don't have to pay upfront to start using their functions to connect to their cloud services.
 
 4. To maintain and ensure data consistency, we use a unique id that is generated at run of the creation of a new audio track. The same procedure is done for the comments objects so that new audio track objects won't overwrite any existing audio that may have the same name.
 
